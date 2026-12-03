@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MediCare AI - Understand medical reports with AI assistance.">
+    <title>MediCare AI | Healthcare Assistant</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="container nav-content">
+        <a href="/" class="logo">✚ MediCare <span>AI</span></a>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#assistant">Report Assistant</a>
+            <a href="#chatbot">AI Chatbot</a>
+            <a href="#about">About</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+    <div class="container hero-content">
+        <div>
+            <span class="hero-tag">YOUR SMART HEALTHCARE COMPANION</span>
+            <h1>Understand Your Health Reports with <span>MediCare AI</span></h1>
+            <p>Upload your medical reports, understand test results in simple English and Hindi, and ask your healthcare questions.</p>
+            <a href="#assistant" class="primary-btn">Get Started</a>
+        </div>
+        <div class="hero-visual">
+            <div class="medical-icon">✚</div>
+            <h2>AI Healthcare Assistant</h2>
+            <p>Understand. Learn. Stay Informed.</p>
+        </div>
+    </div>
+</section>
+
+
+<!-- REPORT ASSISTANT -->
+
+<section class="section" id="assistant">
+    <div class="container">
+
+        <div class="section-heading">
+            <span>MEDICAL REPORT ANALYSIS</span>
+            <h2>Understand Your Medical Report</h2>
+            <p>Enter text or upload your medical PDF or image.</p>
+        </div>
+
+        <div class="assistant-grid">
+
+            <!-- TEXT INPUT -->
+
+            <div class="medical-card">
+                <h3>1. Enter Medical Text</h3>
+                <p>Paste your medical report text below.</p>
+
+                <textarea id="medicalText" rows="7"
+                    placeholder="Enter or paste your medical report here..."></textarea>
+
+                <button type="button" id="explainBtn" class="primary-btn full-btn">
+                    Explain Medical Text
+                </button>
+
+                <p id="errorMessage" class="message" aria-live="polite"></p>
+
+                <div id="resultSection" class="result-section" hidden>
+                    <div id="textReviewWarning"></div>
+                    <div id="englishResult"></div>
+                    <div id="hindiResult"></div>
+                </div>
+            </div>
+
+
+            <!-- PDF UPLOAD -->
+
+            <div class="medical-card">
+                <h3>2. Upload Medical PDF</h3>
+                <p>Upload a text-based medical PDF (maximum 10 MB).</p>
+
+                <input type="file" id="reportFile" accept=".pdf">
+
+                <button type="button" id="uploadBtn" class="primary-btn full-btn">
+                    Upload PDF Report
+                </button>
+
+                <p id="uploadMessage" class="message" aria-live="polite"></p>
+
+                <div id="pdfResultSection" class="result-section" hidden>
+                    <div id="reviewWarning"></div>
+                    <h4>Extracted Report Text</h4>
+                    <div id="extractedResult"></div>
+                    <div id="pdfEnglishResult"></div>
+                    <div id="pdfHindiResult"></div>
+                </div>
+            </div>
+
+
+            <!-- IMAGE UPLOAD -->
+
+            <div class="medical-card">
+                <h3>3. Upload Medical Image</h3>
+                <p>Supported formats: JPG, JPEG and PNG.</p>
+
+                <input type="file" id="imageFile" accept=".jpg,.jpeg,.png">
+
+                <button type="button" id="imageUploadBtn" class="primary-btn full-btn">
+                    Upload Medical Image
+                </button>
+
+                <p id="imageUploadMessage" class="message" aria-live="polite"></p>
+
+                <div id="imageResultSection" class="result-section" hidden>
+                    <div id="imageReviewWarning"></div>
+                    <h4>Extracted Image Text</h4>
+                    <div id="imageExtractedText"></div>
+                    <div id="imageEnglishResult"></div>
+                    <div id="imageHindiResult"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- AI CHATBOT -->
+
+<section class="section chatbot-section" id="chatbot">
+    <div class="container">
+
+        <div class="section-heading">
+            <span>AI HEALTHCARE CHATBOT</span>
+            <h2>Talk to MediCare AI</h2>
+            <p>Ask questions about your report or general health information.</p>
+        </div>
+
+        <div class="chatbot-card">
+
+            <div class="chat-header">
+                <div class="bot-avatar">✚</div>
+                <div>
+                    <h3>MediCare AI Assistant</h3>
+                    <p><span class="online-dot"></span> AI Assistant</p>
+                </div>
+            </div>
+
+            <div id="chatMessages" class="chat-messages" aria-live="polite">
+                <div class="chat-message bot-message">
+                    <div class="message-avatar">✚</div>
+                    <div class="message-content">
+                        Hello! Welcome to MediCare AI.
+                        <br><br>
+                        You can ask me questions about your medical report or general health information.
+                        <br><br>
+                        आप मुझसे हिंदी या English में सवाल पूछ सकते हैं।
+                    </div>
+                </div>
+            </div>
+
+            <p id="chatStatus" class="chat-status" aria-live="polite"></p>
+
+            <div class="chat-input-area">
+
+                <textarea
+                    id="chatInput"
+                    rows="2"
+                    maxlength="4000"
+                    placeholder="Type your health question here..."
+                    aria-label="Type your message"></textarea>
+
+                <div class="chat-controls">
+
+                    <div class="chat-language">
+                        <label for="chatLanguage">Language:</label>
+                        <select id="chatLanguage">
+                            <option value="auto">Automatic</option>
+                            <option value="English">English</option>
+                            <option value="Hindi">Hindi</option>
+                            <option value="Hinglish">Hinglish</option>
+                        </select>
+                    </div>
+
+                    <div class="chat-actions">
+                        <button type="button" id="chatVoiceBtn" class="voice-chat-btn" title="Voice input">
+                            🎙 Voice
+                        </button>
+
+                        <button type="button" id="chatSendBtn" class="primary-btn">
+                            Send ➤
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+            <p class="medical-disclaimer">
+                Disclaimer: MediCare AI provides general health information
+                and does not replace professional medical advice.
+            </p>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ABOUT -->
+
+<section class="section about-section" id="about">
+    <div class="container">
+        <div class="section-heading">
+            <span>ABOUT US</span>
+            <h2>About MediCare AI</h2>
+            <p>
+                MediCare AI helps users understand medical documents through
+                AI-powered text extraction and explanations in simple English
+                and Hindi. It also provides a conversational interface for
+                general healthcare information.
+            </p>
+        </div>
+    </div>
+</section>
+
+</main>
+
+
+<footer class="footer">
+    <div class="container">
+        <p>© 2026 MediCare AI. For educational and informational purposes.</p>
+    </div>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
